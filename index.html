@@ -375,8 +375,8 @@ const CONFIG = {
       { icone:"i-lung",  titulo:"Quem respira primeiro?",
         texto:"Quem passa o dia perto do escapamento: <strong>motorista, ajudante, crianças da van</strong> e moradores da beira da estrada." }
     ],
-    // Fato conhecido; confira e complete a fonte na seção "Fontes".
-    alerta: "<strong>Você sabia?</strong> Em 2012, a agência de câncer da OMS (IARC) classificou a exaustão de motores diesel como cancerígena para humanos. <em>[inserir fonte e link conferido]</em>"
+    // Fato verificado em Silverman (2018) / Monografia IARC vol. 105 (2012).
+    alerta: "<strong>Você sabia?</strong> Em 2012, a Agência Internacional de Pesquisa sobre o Câncer (IARC/OMS) reclassificou a exaustão de motores diesel para o <strong>Grupo 1 (cancerígena para humanos)</strong>, associada ao risco de câncer de pulmão (SILVERMAN, 2018; GE <em>et al.</em>, 2020)."
   },
 
   /* ---------- 3. Os 3 sistemas ---------- */
@@ -425,11 +425,11 @@ const CONFIG = {
     intro: "Toque no cartão para ver a resposta.",
     cards: [
       { afirmacao:"Tirar o DPF deixa o caminhão mais forte e econômico.", eMito:true,
-        resposta:"Se o filtro dá problema, a causa deve ser investigada e o DPF consertado ou trocado. Tirar não resolve: as partículas vão para o ar e a alteração é irregular. <em>[inserir fonte]</em>" },
+        resposta:"Se o filtro dá problema, a causa deve ser investigada e o DPF regenerado, limpo ou trocado. Tirar não resolve: as partículas finas vão direto para o ar e a alteração viola o padrão de emissões (ZHANG <em>et al.</em>, 2023; KARTHIKEYAN <em>et al.</em>, 2013)." },
       { afirmacao:"A fumaça diesel moderna é inofensiva porque é transparente.", eMito:true,
-        resposta:"Ser transparente não significa ser limpo. NOx e partículas finíssimas não se veem, mas podem fazer mal aos pulmões e ao coração." },
+        resposta:"Ser transparente não significa ser limpo. NOx e partículas finíssimas não se veem, mas causam inflamação nos pulmões e agravos cardiovasculares (HARRIS; VANCE; HEATON, 2024)." },
       { afirmacao:"Chip emulador de ARLA é só uma economia.", eMito:true,
-        resposta:"O emulador engana o painel e deixa o NOx sair sem tratamento. A “economia” é paga por todos, inclusive por quem dirige. É infração ambiental. <em>[inserir fonte legal]</em>" },
+        resposta:"O emulador engana o painel e multiplica a emissão real de NOx na estrada (TIAN <em>et al.</em>, 2024). Além de prejudicar a saúde coletiva, é infração ambiental sujeita a multa de R$ 1.000 a R$ 10.000 (Decreto Federal nº 6.514/2008, art. 68)." },
       { afirmacao:"Poluição de diesel afeta só quem mora perto da estrada.", eMito:true,
         resposta:"Perto da estrada o ar costuma ser pior, mas os poluentes se espalham, e o NOx ajuda a formar ozônio que atinge a cidade toda." },
       { afirmacao:"O ARLA 32 é um aditivo que se mistura ao diesel.", eMito:true,
@@ -459,7 +459,7 @@ const CONFIG = {
         explica:"NOx e partículas muito finas não têm cor visível. Não ver fumaça não quer dizer ar limpo." },
       { p:"Instalar emulador de ARLA ou remover o DPF é…",
         opcoes:["Só uma economia","Permitido se o motor for forte","Infração ambiental"], certa:2,
-        explica:"É uma alteração irregular do controle de emissões e é tratada como infração ambiental. <em>[inserir base legal]</em>" }
+        explica:"Operar veículo em desacordo com as exigências ambientais do PROCONVE é infração administrativa ambiental punível com multa (Decreto Federal nº 6.514/2008, art. 68)." }
     ],
     mensagens: [
       { min:0, texto:"Bom começo! Assista aos vídeos e tente de novo." },
@@ -480,10 +480,10 @@ const CONFIG = {
       "Mais atendimentos no SUS. Quem paga é todo mundo"
     ],
     blocos: [
-      { icone:"i-cloud", titulo:"Meio ambiente local", texto:"Ar mais poluído em corredores de carga do Grande ABC, como Anchieta, Imigrantes e Rodoanel.", dado:"[inserir dado local e fonte]" },
-      { icone:"i-heart", titulo:"Saúde pública e SUS", texto:"Doenças ligadas à poluição do ar geram consultas, internações e gastos públicos.", dado:"[inserir dado sobre custo para o SUS e fonte]" }
+      { icone:"i-cloud", titulo:"Meio ambiente local", texto:"Em São Paulo, a fumaça do diesel eleva compostos tóxicos e mutagênicos no ar, e moradores a até 75 m de rodovias têm maior risco de asma infantil.", dado:"Em greve de ônibus a diesel em SP, o enxofre e compostos BTEX no material particulado caíram 50% e 39,3%, reduzindo significativamente a mutagenicidade (CARVALHO-OLIVEIRA et al., 2005; KIM, J. J. et al., 2008)." },
+      { icone:"i-heart", titulo:"Saúde pública e SUS", texto:"A poluição veicular aumenta atendimentos de crianças, idosos e trabalhadores no Sistema Único de Saúde (SUS).", dado:"Aumentos de 10 a 16 µg/m³ no material particulado elevam em 10% as internações cardiovasculares e em 12% as internações por AVC no SUS em SP (NASCIMENTO, 2011; NASCIMENTO et al., 2012; FREITAS et al., 2004)." }
     ],
-    alerta: "<strong>É infração ambiental:</strong> instalar emulador de ARLA e remover o DPF são alterações irregulares do sistema de controle de emissões. <em>[inserir base legal: lei, artigo e valores de multa]</em>"
+    alerta: "<strong>É infração ambiental:</strong> instalar emulador de ARLA 32, bloquear a válvula EGR ou remover o DPF viola as exigências de homologação do PROCONVE (Resolução CONAMA nº 490/2018) e sujeita o infrator a multa de R$ 1.000,00 a R$ 10.000,00 (art. 68 do Decreto Federal nº 6.514/2008, que regulamenta a Lei de Crimes Ambientais — Lei nº 9.605/1998)."
   },
 
   /* ---------- 8. FAQ ---------- */
@@ -491,7 +491,7 @@ const CONFIG = {
     titulo: "Perguntas frequentes",
     itens: [
       { p:"Meu caminhão antigo precisa desses sistemas?",
-        r:"Veículos fabricados antes das exigências não saíram de fábrica com esses sistemas. A regra vale para quem saiu de fábrica com eles. <em>[inserir fonte: PROCONVE]</em>" },
+        r:"Veículos fabricados antes das fases recentes do PROCONVE não saíram de fábrica com esses sistemas. A exigência vale para os veículos homologados nas fases que os tornaram obrigatórios, como o PROCONVE P7 (SCR/ARLA 32) e o PROCONVE P8 / Euro VI (Resolução CONAMA nº 490/2018)." },
       { p:"O DPF entupiu. E agora?",
         r:"Procure uma oficina de confiança. O mais comum é fazer a regeneração ou a limpeza. Consulte o manual do veículo. Remover o filtro não é a solução." },
       { p:"Posso colocar ARLA 32 no tanque de diesel?",
@@ -511,30 +511,44 @@ const CONFIG = {
     intro: "Mande para o grupo da van, da frota ou da família. Pode ajudar alguém a respirar melhor."
   },
 
-  /* ---------- 10. Fontes e referências ----------
-     "link": "" mostra "[inserir link]".  "verificar": true mostra o aviso "confirmar antes de publicar".
-     Nada aqui foi tratado como definitivo: confirme cada item. */
+  /* ---------- 10. Fontes e referências ---------- */
   fontes: {
-    titulo: "Fontes e referências",
-    intro: "Lista para completar com as referências científicas do projeto.",
+    titulo: "Fontes e referências científicas",
+    intro: "Referências científicas, epidemiológicas e marcos legais (padrão ABNT) que fundamentam o conteúdo deste site e dos vídeos.",
     grupos: [
-      { nome:"Saúde e câncer (IARC / OMS)", itens:[
-        { texto:"IARC. Diesel and Gasoline Engine Exhausts and Some Nitroarenes. Monografias IARC, vol. 105 (2012).", link:"", verificar:true },
-        { texto:"OMS. Diretrizes de qualidade do ar (Air Quality Guidelines).", link:"", verificar:true },
-        { texto:"[inserir fonte]", link:"" }
+      { nome:"Saúde ocupacional do condutor e risco oncológico (IARC / OMS)", itens:[
+        { texto:"SILVERMAN, Debra T. Diesel exhaust and lung cancer: aftermath of becoming an IARC Group 1 carcinogen. American Journal of Epidemiology, v. 187, n. 6, p. 1149-1152, 2018.", link:"https://doi.org/10.1093/aje/kwy036" },
+        { texto:"GE, Calvin et al. Diesel engine exhaust exposure, smoking, and lung cancer subtype risks: a pooled exposure-response analysis of 14 case-control studies. American Journal of Respiratory and Critical Care Medicine, v. 202, n. 3, p. 402-411, 2020.", link:"https://doi.org/10.1164/rccm.201911-2101OC" },
+        { texto:"KIM, Joanne et al. Burden of lung cancer attributable to occupational diesel engine exhaust exposure in Canada. Occupational and Environmental Medicine, v. 75, n. 9, p. 617-622, 2018.", link:"https://doi.org/10.1136/oemed-2017-104950" },
+        { texto:"HARRIS, Cara; VANCE, David E.; HEATON, Karen L. Diesel engine exhaust exposure in relation to lung cancer in long-haul truck drivers: an eight-step concept analysis. Workplace Health & Safety, v. 72, n. 8, p. 314-326, 2024.", link:"https://doi.org/10.1177/21650799241248388" },
+        { texto:"COLLATUZZO, Giulia; TEGLIA, Federica; BOFFETTA, Paolo. Gastrointestinal cancer and occupational diesel exhaust exposure: a meta-analysis of cohort studies. Occupational Medicine, v. 74, n. 6, p. 438-448, 2024.", link:"https://doi.org/10.1093/occmed/kqae058" }
       ]},
-      { nome:"Órgãos ambientais", itens:[
-        { texto:"CETESB. Relatório de qualidade do ar no Estado de São Paulo.", link:"", verificar:true },
-        { texto:"IBAMA. [inserir documento]", link:"" },
-        { texto:"[inserir fonte]", link:"" }
+      { nome:"Poluição atmosférica, saúde coletiva e internações no SUS (Brasil e exterior)", itens:[
+        { texto:"CARVALHO-OLIVEIRA, Regiani et al. Diesel emissions significantly influence composition and mutagenicity of ambient particles: a case study in São Paulo, Brazil. Environmental Research, v. 98, n. 1, p. 1-7, 2005.", link:"https://pubmed.ncbi.nlm.nih.gov/15721877/" },
+        { texto:"FREITAS, Clarice Umbelino de et al. Internações e óbitos e sua relação com a poluição atmosférica em São Paulo, 1993 a 1997. Revista de Saúde Pública, v. 38, n. 6, p. 751-757, 2004.", link:"https://pubmed.ncbi.nlm.nih.gov/15608891/" },
+        { texto:"NASCIMENTO, Luiz Fernando Costa. Air pollution and cardiovascular hospital admissions in a medium-sized city in São Paulo State, Brazil. Brazilian Journal of Medical and Biological Research, v. 44, n. 7, p. 720-724, 2011.", link:"https://pubmed.ncbi.nlm.nih.gov/21710102/" },
+        { texto:"NASCIMENTO, Luiz Fernando Costa et al. Environmental pollutants and stroke-related hospital admissions. Cadernos de Saúde Pública, v. 28, n. 7, p. 1319-1324, 2012.", link:"https://pubmed.ncbi.nlm.nih.gov/22729262/" },
+        { texto:"DO NASCIMENTO, Felipe Parra; GOUVEIA, Nélson. Ambient air pollution and mortality: the role of socioeconomic conditions. Environmental Epidemiology, v. 8, n. 2, p. e297, 2024.", link:"https://doi.org/10.1097/EE9.0000000000000297" },
+        { texto:"KIM, Janice J. et al. Residential traffic and children's respiratory health. Environmental Health Perspectives, v. 116, n. 9, p. 1274-1279, 2008.", link:"https://doi.org/10.1289/ehp.10735" },
+        { texto:"FAVARATO, Graziella et al. Traffic-related pollution and asthma prevalence in children. Quantification of associations with nitrogen dioxide. Air Quality, Atmosphere & Health, v. 7, n. 4, p. 459-466, 2014.", link:"https://doi.org/10.1007/s11869-014-0265-8" },
+        { texto:"LIU, Cong et al. Ambient nitrogen dioxide and hospitalizations of full-spectrum respiratory diseases: a national case-crossover study. Environment & Health, v. 1, n. 2, p. 130-138, 2023.", link:"https://doi.org/10.1021/envhealth.3c00039" },
+        { texto:"MONKS, Paul S. et al. Tropospheric ozone and its precursors from the urban to the global scale from air quality to short-lived climate forcer. Atmospheric Chemistry and Physics, v. 15, n. 15, p. 8889-8973, 2015.", link:"https://doi.org/10.5194/acp-15-8889-2015" }
       ]},
-      { nome:"Normas e leis (PROCONVE / CONAMA)", itens:[
-        { texto:"PROCONVE — Programa de Controle da Poluição do Ar por Veículos Automotores. [inserir resolução e fase aplicável]", link:"", verificar:true },
-        { texto:"Resolução CONAMA aplicável a veículos pesados. [inserir número e ano]", link:"" },
-        { texto:"Lei sobre infração ambiental por alteração do sistema de emissões. [inserir lei e artigo]", link:"" }
+      { nome:"Sistemas EGR, DPF e SCR/ARLA 32, custo-benefício e impacto da burla", itens:[
+        { texto:"ZHANG, Zhiqing et al. Diesel particulate filter regeneration mechanism of modern automobile engines and methods of reducing PM emissions: a review. Environmental Science and Pollution Research, v. 30, n. 14, p. 39338-39376, 2023.", link:"https://doi.org/10.1007/s11356-023-25579-4" },
+        { texto:"KARTHIKEYAN, Subramanian et al. Nitrogen dioxide and ultrafine particles dominate the biological effects of inhaled diesel exhaust treated by a catalyzed diesel particulate filter. Toxicological Sciences, v. 135, n. 2, p. 437-450, 2013.", link:"https://doi.org/10.1093/toxsci/kft162" },
+        { texto:"FERREIRA, Jessimon et al. Catalytic systems in the reduction of nitrogen oxide emissions in diesel-powered trucks. Sustainability, v. 14, n. 11, p. 6662, 2022.", link:"https://doi.org/10.3390/su14116662" },
+        { texto:"REŞITOĞLU, İbrahim Aslan; ALTINIŞIK, Kemal; KESKIN, Ali. The pollutant emissions from diesel-engine vehicles and exhaust aftertreatment systems. Clean Technologies and Environmental Policy, v. 17, n. 1, p. 15-27, 2015.", link:"https://doi.org/10.1007/s10098-014-0793-9" },
+        { texto:"TIAN, Miao et al. Characterizing NOx emissions from diesel trucks with tampered aftertreatment systems and its implications for identifying high emitters. Science of the Total Environment, v. 917, p. 170378, 2024.", link:"https://doi.org/10.1016/j.scitotenv.2024.170378" },
+        { texto:"YANG, Zhuoqian et al. Detecting candidate high NOx emitting light commercial vehicles using vehicle emission remote sensing. Science of the Total Environment, v. 823, p. 153699, 2022.", link:"https://doi.org/10.1016/j.scitotenv.2022.153699" },
+        { texto:"EVANS, John S. et al. Mortality benefits and control costs of improving air quality in Mexico City: the case of heavy duty diesel vehicles. Risk Analysis, v. 41, n. 4, p. 661-677, 2021.", link:"https://doi.org/10.1111/risa.13655" },
+        { texto:"STEVENS, Gretchen A.; WILSON, Andrew; HAMMITT, James K. A benefit-cost analysis of retrofitting diesel vehicles with particulate filters in the Mexico City metropolitan area. Risk Analysis, v. 25, n. 4, p. 883-899, 2005.", link:"https://doi.org/10.1111/j.1539-6924.2005.00650.x" }
       ]},
-      { nome:"Dados de saúde e SUS", itens:[
-        { texto:"[inserir fonte]", link:"" }
+      { nome:"Legislação ambiental, diretrizes de extensão e ODS", itens:[
+        { texto:"BRASIL. Decreto nº 6.514, de 22 de julho de 2008. Dispõe sobre as infrações e sanções administrativas ao meio ambiente (art. 68). Brasília, DF: Presidência da República, 2008.", link:"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6514.htm" },
+        { texto:"BRASIL. Conselho Nacional do Meio Ambiente (CONAMA). Resolução CONAMA nº 490, de 16 de novembro de 2018. Estabelece a Fase PROCONVE P8 para veículos automotores pesados novos. Diário Oficial da União, 21 nov. 2018.", link:"https://conama.mma.gov.br/" },
+        { texto:"FORPROEX. Política Nacional de Extensão Universitária. Manaus: Fórum de Pró-Reitores de Extensão das Instituições Públicas de Educação Superior Brasileiras, maio 2012.", link:"https://proex.ufsc.br/files/2016/04/Pol%C3%ADtica-Nacional-de-Extens%C3%A3o-Universit%C3%A1ria-e-book.pdf" },
+        { texto:"IPEA. Objetivos de Desenvolvimento Sustentável (ODS 3 — Meta 3.9; ODS 11 — Meta 11.6). Brasília, DF: Instituto de Pesquisa Econômica Aplicada, 2018.", link:"https://www.ipea.gov.br/ods/" }
       ]}
     ]
   },
