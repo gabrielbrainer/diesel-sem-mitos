@@ -190,7 +190,12 @@ progress{width:100%;height:12px;accent-color:var(--green);margin:6px 0 14px}
   .chain li+li{margin-top:0}
   .chain li+li::before{content:"►";top:50%;left:-22px;transform:translateY(-50%)}
 }
-.ph{border:2px dashed var(--petrol);border-radius:12px;padding:14px;color:var(--muted);background:#fff;font-weight:600}
+.ph{border-left:5px solid var(--green);background:var(--green-soft);border-radius:10px;padding:12px 14px;color:var(--ink);font-size:.95rem;margin:0}
+.sub-h{margin-top:28px}
+.list{padding-left:1.2em;margin:0 0 1em}
+.list li{margin-bottom:10px;max-width:62ch}
+.card h4{margin:0 0 6px;color:var(--petrol-dark);font-size:1.05rem}
+.ods-num{display:inline-block;background:var(--petrol);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;margin-bottom:8px}
 
 /* ---------- FAQ ---------- */
 details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:var(--shadow)}
@@ -373,7 +378,11 @@ const CONFIG = {
       { icone:"i-dots",  titulo:"PM2,5: poeira fina demais",
         texto:"<abbr class='term' title='Partículas com 2,5 micrômetros ou menos, muito mais finas que um fio de cabelo'>PM2,5</abbr> são partículas tão pequenas que passam pelo nariz e chegam fundo no pulmão." },
       { icone:"i-lung",  titulo:"Quem respira primeiro?",
-        texto:"Quem passa o dia perto do escapamento: <strong>motorista, ajudante, crianças da van</strong> e moradores da beira da estrada." }
+        texto:"Quem passa o dia perto do escapamento: <strong>motorista, ajudante, crianças da van</strong> e moradores da beira da estrada." },
+      { icone:"i-truck", titulo:"Pouca fumaça, todo dia, também conta",
+        texto:"No Canadá, caminhoneiros e mecânicos estão entre os mais atingidos pelo câncer de pulmão ligado ao diesel. <strong>Metade dos casos</strong> veio de exposição baixa, mas diária (KIM, J. <em>et al.</em>, 2018)." },
+      { icone:"i-heart", titulo:"Não é só o pulmão",
+        texto:"Mais partículas no ar levam a <strong>mais internações por coração e AVC</strong> no SUS (NASCIMENTO, 2011; NASCIMENTO <em>et al.</em>, 2012). Quem dirige o dia todo também sente: tosse, irritação nos olhos e crises de asma (HARRIS; VANCE; HEATON, 2024)." }
     ],
     // Fato verificado em Silverman (2018) / Monografia IARC vol. 105 (2012).
     alerta: "<strong>Você sabia?</strong> Em 2012, a Agência Internacional de Pesquisa sobre o Câncer (IARC/OMS) reclassificou a exaustão de motores diesel para o <strong>Grupo 1 (cancerígena para humanos)</strong>, associada ao risco de câncer de pulmão (SILVERMAN, 2018; GE <em>et al.</em>, 2020)."
@@ -396,11 +405,13 @@ const CONFIG = {
         removido:"As partículas saem direto pelo cano. Quem respira primeiro é o <strong>próprio condutor</strong> e quem está por perto. É infração ambiental." },
       { icone:"i-drop", nome:"SCR / ARLA 32", subtitulo:"Redução catalítica seletiva",
         analogia:"É uma estação de tratamento no cano de escape: trata o gás antes de soltar.",
-        oQueE:"O ARLA 32 é um líquido (ureia + água) guardado em tanque próprio, <strong>não vai no diesel</strong>. Ele é borrifado no escapamento e transforma o NOx em nitrogênio e vapor de água.",
-        saude:"Reduz bastante o <strong>NOx</strong> que sai do cano, ajudando a diminuir o ozônio e a poluição da cidade.",
+        oQueE:"O ARLA 32 é uma mistura de 32,5% de ureia pura em água, guardada em tanque próprio. <strong>Não vai no diesel</strong>. Ele é borrifado no escapamento e transforma o NOx em nitrogênio e vapor de água.",
+        saude:"Com o sistema completo funcionando, pode cortar <strong>mais de 90% do NOx</strong> que sai do cano, ajudando a diminuir o ozônio e a poluição da cidade (ZHANG <em>et al.</em>, 2023).",
         removido:"O <strong>emulador de ARLA</strong> engana o painel do veículo. O NOx sai sem tratamento e a economia é só aparente. É infração ambiental." }
     ],
-    rotulos: { oQueE:"O que é", saude:"O que faz pela sua saúde", removido:"Se for removido ou burlado" }
+    rotulos: { oQueE:"O que é", saude:"O que faz pela sua saúde", removido:"Se for removido ou burlado" },
+    // Aviso mostrado abaixo dos 3 cards
+    nota: "<strong>Por que os três precisam trabalhar juntos?</strong> Num teste com animais, o DPF sozinho baixou a fuligem de 269 para 2 µg/m³. Mas o NO₂ aumentou e as partículas ultrafinas continuaram inflamando pulmão e artérias. Por isso a regra exige o conjunto: <strong>o DPF segura a fuligem, e o EGR e o SCR cuidam do NOx</strong> (KARTHIKEYAN <em>et al.</em>, 2013)."
   },
 
   /* ---------- 4. Série de vídeos ----------
@@ -434,6 +445,10 @@ const CONFIG = {
         resposta:"Perto da estrada o ar costuma ser pior, mas os poluentes se espalham, e o NOx ajuda a formar ozônio que atinge a cidade toda." },
       { afirmacao:"O ARLA 32 é um aditivo que se mistura ao diesel.", eMito:true,
         resposta:"Não. O ARLA 32 tem tanque próprio e é borrifado no escapamento. Jamais deve ser colocado no tanque de diesel." },
+      { afirmacao:"A fumaça do diesel só faz mal para o pulmão.", eMito:true,
+        resposta:"Ela também está ligada a mais internações por doenças do coração e AVC (NASCIMENTO, 2011; NASCIMENTO <em>et al.</em>, 2012). Em motoristas profissionais, há indícios de maior risco de câncer retal (COLLATUZZO; TEGLIA; BOFFETTA, 2024)." },
+      { afirmacao:"Se o DPF está funcionando, posso dispensar o ARLA 32.", eMito:true,
+        resposta:"Não. O DPF segura a fuligem, mas não elimina o NOx. Sem o SCR com ARLA 32, o NO₂ e as partículas ultrafinas continuam causando inflamação (KARTHIKEYAN <em>et al.</em>, 2013)." },
       { afirmacao:"O DPF precisa de cuidados e de regeneração para funcionar bem.", eMito:false,
         resposta:"Verdade. Seguir o manual, usar o combustível indicado e levar à oficina quando a luz de aviso acender evita entupimento e custo maior depois." }
     ],
@@ -480,7 +495,11 @@ const CONFIG = {
       "Mais atendimentos no SUS. Quem paga é todo mundo"
     ],
     blocos: [
-      { icone:"i-cloud", titulo:"Meio ambiente local", texto:"Em São Paulo, a fumaça do diesel eleva compostos tóxicos e mutagênicos no ar, e moradores a até 75 m de rodovias têm maior risco de asma infantil.", dado:"Em greve de ônibus a diesel em SP, o enxofre e compostos BTEX no material particulado caíram 50% e 39,3%, reduzindo significativamente a mutagenicidade (CARVALHO-OLIVEIRA et al., 2005; KIM, J. J. et al., 2008)." },
+      { icone:"i-cloud", titulo:"O diesel pesa no ar da cidade", texto:"Em São Paulo, quando os ônibus a diesel pararam, o ar ficou menos tóxico na hora.", dado:"Num dia de greve de ônibus em SP, o enxofre e os compostos BTEX nas partículas finas caíram 50% e 39,3%, e a capacidade de causar mutações no DNA também caiu (CARVALHO-OLIVEIRA et al., 2005)." },
+      { icone:"i-lung", titulo:"Crianças primeiro", texto:"Crianças têm pulmões em formação e respiram o que está ao redor, inclusive dentro da van escolar.", dado:"Morar a até 75 m de rodovias foi ligado a mais asma infantil (KIM, J. J. et al., 2008). Em SP, a poluição aumenta internações respiratórias de menores de 15 anos (FREITAS et al., 2004)." },
+      { icone:"i-people", titulo:"Quem tem menos sofre mais", texto:"Os efeitos da poluição pesam mais sobre quem tem menos acesso a saúde e moradia.", dado:"Em 280.685 mortes analisadas em São Paulo (2011–2015), o risco ligado à poluição foi maior para quem estudou menos e mora em bairros mais pobres (DO NASCIMENTO; GOUVEIA, 2024)." },
+      { icone:"i-truck", titulo:"Poucos poluem muito", texto:"Um grupo pequeno de veículos desregulados responde por boa parte da poluição.", dado:"Na Europa, 4% das vans mais poluentes responderam por 21% a 24% do NOx da categoria. Caminhões com SCR burlado emitem muito mais NOx na estrada (YANG et al., 2022; TIAN et al., 2024)." },
+      { icone:"i-scale", titulo:"Vale a pena para todos", texto:"Controlar a fumaça do diesel custa menos do que tratar as doenças que ela causa.", dado:"Na Cidade do México, filtros e catalisadores na frota a diesel evitariam mais de 80 mortes por ano, com benefício de cerca de US$ 250 milhões contra custo de US$ 92 milhões (EVANS et al., 2021)." },
       { icone:"i-heart", titulo:"Saúde pública e SUS", texto:"A poluição veicular aumenta atendimentos de crianças, idosos e trabalhadores no Sistema Único de Saúde (SUS).", dado:"Aumentos de 10 a 16 µg/m³ no material particulado elevam em 10% as internações cardiovasculares e em 12% as internações por AVC no SUS em SP (NASCIMENTO, 2011; NASCIMENTO et al., 2012; FREITAS et al., 2004)." }
     ],
     alerta: "<strong>É infração ambiental:</strong> instalar emulador de ARLA 32, bloquear a válvula EGR ou remover o DPF viola as exigências de homologação do PROCONVE (Resolução CONAMA nº 490/2018) e sujeita o infrator a multa de R$ 1.000,00 a R$ 10.000,00 (art. 68 do Decreto Federal nº 6.514/2008, que regulamenta a Lei de Crimes Ambientais — Lei nº 9.605/1998)."
@@ -492,6 +511,8 @@ const CONFIG = {
     itens: [
       { p:"Meu caminhão antigo precisa desses sistemas?",
         r:"Veículos fabricados antes das fases recentes do PROCONVE não saíram de fábrica com esses sistemas. A exigência vale para os veículos homologados nas fases que os tornaram obrigatórios, como o PROCONVE P7 (SCR/ARLA 32) e o PROCONVE P8 / Euro VI (Resolução CONAMA nº 490/2018)." },
+      { p:"Por que essas regras existem?",
+        r:"Elas fazem parte do PROCONVE, programa federal coordenado pelo IBAMA. A fase P8 (Resolução CONAMA nº 490/2018), equivalente ao Euro VI, exige em caminhões e ônibus novos o conjunto DPF, SCR/ARLA 32 e EGR, além do diagnóstico de bordo (OBD), que avisa quando algo falha." },
       { p:"O DPF entupiu. E agora?",
         r:"Procure uma oficina de confiança. O mais comum é fazer a regeneração ou a limpeza. Consulte o manual do veículo. Remover o filtro não é a solução." },
       { p:"Posso colocar ARLA 32 no tanque de diesel?",
@@ -548,6 +569,7 @@ const CONFIG = {
         { texto:"BRASIL. Decreto nº 6.514, de 22 de julho de 2008. Dispõe sobre as infrações e sanções administrativas ao meio ambiente (art. 68). Brasília, DF: Presidência da República, 2008.", link:"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6514.htm" },
         { texto:"BRASIL. Conselho Nacional do Meio Ambiente (CONAMA). Resolução CONAMA nº 490, de 16 de novembro de 2018. Estabelece a Fase PROCONVE P8 para veículos automotores pesados novos. Diário Oficial da União, 21 nov. 2018.", link:"https://conama.mma.gov.br/" },
         { texto:"FORPROEX. Política Nacional de Extensão Universitária. Manaus: Fórum de Pró-Reitores de Extensão das Instituições Públicas de Educação Superior Brasileiras, maio 2012.", link:"https://proex.ufsc.br/files/2016/04/Pol%C3%ADtica-Nacional-de-Extens%C3%A3o-Universit%C3%A1ria-e-book.pdf" },
+        { texto:"BRASIL. Ministério da Educação. Conselho Nacional de Educação. Resolução CNE/CES nº 7, de 18 de dezembro de 2018. Estabelece as Diretrizes para a Extensão na Educação Superior Brasileira. Diário Oficial da União, 19 dez. 2018.", link:"http://portal.mec.gov.br/docman/dezembro-2018-pdf/104251-rces007-18/file" },
         { texto:"IPEA. Objetivos de Desenvolvimento Sustentável (ODS 3 — Meta 3.9; ODS 11 — Meta 11.6). Brasília, DF: Instituto de Pesquisa Econômica Aplicada, 2018.", link:"https://www.ipea.gov.br/ods/" }
       ]}
     ]
@@ -557,6 +579,38 @@ const CONFIG = {
   sobre: {
     titulo: "Sobre o projeto",
     texto: "Projeto acadêmico de divulgação científica da <strong>Universidade Federal do ABC (UFABC)</strong>, no <strong>Centro de Engenharia, Modelagem e Ciências Sociais Aplicadas (CECS)</strong>, desenvolvido na disciplina <strong>Projeto Dirigido</strong>.",
+    objetivoGeral: "Fazer divulgação científica e educação ambiental para desmistificar e valorizar os sistemas de controle de emissões do diesel (EGR, DPF e SCR/ARLA 32), combatendo a burla e protegendo a saúde de quem trabalha no transporte e da comunidade.",
+    objetivos: [
+      "<strong>Ferramentas digitais:</strong> criar este site, com linguagem simples, cartões de Mito ou Verdade e um quiz.",
+      "<strong>Vídeos curtos:</strong> produzir 4 episódios que explicam o assunto com analogias do dia a dia.",
+      "<strong>Saúde de quem dirige:</strong> mostrar que o condutor é o primeiro a respirar MP2,5 e NOx quando o sistema é burlado.",
+      "<strong>Impacto coletivo:</strong> mostrar que a manutenção correta reduz internações de crianças e idosos e alivia o SUS.",
+      "<strong>Agenda 2030:</strong> contribuir para as metas dos ODS 3 e 11 da ONU."
+    ],
+    publico: [
+      "<strong>Motoristas profissionais e autônomos:</strong> caminhoneiros, motoristas de Veículos Urbanos de Carga (VUCs), de ônibus e de vans escolares ou comerciais.",
+      "<strong>Quem decide:</strong> gestores e donos de frotas.",
+      "<strong>A população em geral</strong>, principalmente quem mora perto de corredores como Anchieta, Imigrantes e Rodoanel."
+    ],
+    impactoSocial: [
+      "<strong>Proteger a saúde de quem trabalha no transporte:</strong> estimular a manutenção correta em vez da retirada clandestina dos sistemas.",
+      "<strong>Defender a saúde da comunidade e reduzir gastos públicos:</strong> menos MP2,5, NOx e ozônio significam menos crises de asma em crianças, menos internações de idosos e menos gastos evitáveis no SUS."
+    ],
+    extensao: {
+      intro: "O projeto segue a Política Nacional de Extensão Universitária (FORPROEX, 2012) e a Resolução CNE/CES nº 7/2018. Para o FORPROEX (2012, p. 28), a extensão é um <em>“processo interdisciplinar, educativo, cultural, científico e político que promove a interação transformadora entre Universidade e outros setores da sociedade”</em>.",
+      diretrizes: [
+        { nome:"Interação dialógica", texto:"Conversa de igual para igual com o motorista, sem tom punitivo. Usa analogias como o “filtro de café” (DPF) e a “estação de tratamento no escapamento” (SCR), Mito ou Verdade e quiz sem cadastro." },
+        { nome:"Ensino, pesquisa e extensão juntos", texto:"O conteúdo vem de pesquisa bibliográfica e volta para a sociedade como material aberto." },
+        { nome:"Interdisciplinaridade", texto:"Junta engenharia, química do ar, saúde coletiva, direito ambiental e comunicação acessível." },
+        { nome:"Formação dos estudantes", texto:"A equipe aprende a traduzir ciência para quem vive o problema no dia a dia." }
+      ]
+    },
+    ods: [
+      { num:"3", nome:"Saúde e Bem-Estar", meta:"Meta 3.9",
+        texto:"“Até 2030, reduzir substancialmente o número de mortes e doenças por produtos químicos perigosos, contaminação e poluição do ar e água do solo” (IPEA, 2018)." },
+      { num:"11", nome:"Cidades e Comunidades Sustentáveis", meta:"Meta 11.6",
+        texto:"“Até 2030, reduzir o impacto ambiental negativo per capita das cidades, inclusive prestando especial atenção à qualidade do ar […]” (IPEA, 2018)." }
+    ],
     equipe: [
       "Gabriel Nascimento Brainer",
       "Eric Ryu Yamamoto Salazar",
@@ -632,7 +686,8 @@ const CONFIG = {
             <dt>${r.saude}</dt><dd>${k.saude}</dd>
             <dt>${r.removido}</dt><dd class="warn">${k.removido}</dd>
           </dl>
-        </article>`).join("")}</div>`);
+        </article>`).join("")}</div>` +
+      (c.nota ? `<div class="alert"><p>${c.nota}</p></div>` : ""));
   })();
 
   /* ---------- 4. Vídeos (carregamento sob demanda) ---------- */
@@ -826,10 +881,19 @@ const CONFIG = {
   /* ---------- 11. Sobre ---------- */
   (function () {
     const c = CONFIG.sobre;
+    const lista = arr => `<ul class="list">${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
     put("sobre",
       secTitle("h-sobre", "i-school", c.titulo) +
-      `<p>${c.texto}</p>
-       <h3>Equipe discente</h3>
+      `<p>${c.texto}</p>` +
+      (c.objetivoGeral ? `<h3 class="sub-h">Objetivo geral</h3><p>${c.objetivoGeral}</p>` : "") +
+      (c.objetivos ? `<h3 class="sub-h">Objetivos específicos</h3>${lista(c.objetivos)}` : "") +
+      (c.publico ? `<h3 class="sub-h">Para quem é este projeto</h3>${lista(c.publico)}` : "") +
+      (c.impactoSocial ? `<h3 class="sub-h">Impacto social esperado</h3>${lista(c.impactoSocial)}` : "") +
+      (c.extensao ? `<h3 class="sub-h">Extensão universitária</h3><p>${c.extensao.intro}</p>
+        <div class="grid c2">${c.extensao.diretrizes.map(d => `<article class="card"><h4>${d.nome}</h4><p>${d.texto}</p></article>`).join("")}</div>` : "") +
+      (c.ods ? `<h3 class="sub-h">Objetivos de Desenvolvimento Sustentável (ONU)</h3>
+        <div class="grid c2">${c.ods.map(o => `<article class="card"><span class="ods-num">ODS ${o.num}</span><h4>${o.nome}</h4><p><strong>${o.meta}:</strong> ${o.texto}</p></article>`).join("")}</div>` : "") +
+      `<h3 class="sub-h">Equipe discente</h3>
        <ul class="team">${c.equipe.map(n => `<li>${icon("i-user")}${n}</li>`).join("")}</ul>` +
       (c.contato ? `<p style="margin-top:16px">Contato: <a href="mailto:${c.contato}">${c.contato}</a></p>` : ""));
   })();
